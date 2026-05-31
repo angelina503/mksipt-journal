@@ -1,0 +1,20 @@
+# 🔒 Секреты и конфиги
+.env
+.env.local
+.env.production
+
+# 📦 Зависимости Node.js (НИКОГДА не коммить!)
+node_modules/
+package-lock.json
+
+# 💾 Временные файлы
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 🗃️ Бэкапы БД
+*.sql
+*.dump
+backup/

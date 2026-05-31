@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЭЖ МКСиПТ | Электронный журнал</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<!-- 🔹 Подключение современных шрифтов -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- 🔹 Мета-теги для лучшего отображения -->
+<meta name="theme-color" content="#2563eb">
+<meta name="description" content="Электронный журнал МКСиПТ — современный учебный портал">
+<body>
+    <div id="auth-modal" class="modal active">
+            <!-- 🔹 МОДАЛЬНОЕ ОКНО АВТОРИЗАЦИИ -->
+            <div class="auth-box">
+              <!-- Декоративный элемент сверху -->
+              <div class="auth-logo-wrapper">
+                <div class="logo-circle">
+                  <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h2>Вход в систему</h2>
+                <p>Электронный журнал ЭЖ МКСиПТ</p>
+              </div>
+              
+              <form id="form-login">
+                <div class="modern-input-group">
+                  <i class="fas fa-user input-icon"></i>
+                  <input type="text" id="login-fio" placeholder="ФИО сотрудника или студента" required autocomplete="off">
+                </div>
+                
+                <div class="modern-input-group">
+                  <i class="fas fa-lock input-icon"></i>
+                  <input type="password" id="login-pass" placeholder="Пароль" required>
+                </div>
+
+                <button type="submit" class="btn-modern-login">
+                  <span>Войти</span>
+                  <i class="fas fa-arrow-right"></i>
+                </button>
+                
+                <a href="#" class="forgot-link" onclick="showForgotPassword(); return false;">Забыли пароль?</a>
+              </form>
+              
+              <div class="auth-footer">
+                <span>© 2026 Колледж МКСиПТ</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+    <div id="app" class="hidden">
+        <aside class="sidebar">
+            <div class="brand"><i class="fas fa-book-open"></i><h3>МКСиПТ</h3><small>Электронный журнал</small></div>
+           <nav>
+    <div class="nav-item role-all" id="nav-dashboard" onclick="switchTab('dashboard')"><i class="fas fa-chart-pie"></i><span>Главная</span></div>
+    <div class="nav-item role-all" id="nav-schedule" onclick="switchTab('schedule')"><i class="fas fa-calendar-alt"></i><span>Расписание</span></div>
+    <div class="nav-item role-student" id="nav-session" onclick="switchTab('session')"><i class="fas fa-book-reader"></i><span>Сессия</span></div>
+    <div class="nav-item role-student-1-2" id="nav-rating" onclick="switchTab('rating')"><i class="fas fa-trophy"></i><span>Рейтинг</span></div>
+    <div class="nav-item role-student" id="nav-attendance" onclick="switchTab('attendance')"><i class="fas fa-clipboard-check"></i><span>Явка</span></div>
+    <div class="nav-item role-student" id="nav-certificates" onclick="switchTab('certificates')"><i class="fas fa-file-medical"></i><span>Мои справки</span></div>
+    <div class="nav-item role-student" id="nav-grades" onclick="switchTab('grades')"><i class="fas fa-star"></i><span>Оценки</span></div>
+    <div class="nav-item role-teacher" id="nav-journal" onclick="switchTab('journal')"><i class="fas fa-book"></i><span>Журнал</span></div>
+    <div class="nav-item role-teacher-ct" id="nav-group-rating" onclick="switchTab('group-rating')"><i class="fas fa-chart-line"></i><span>Рейтинг группы</span></div>
+    <div class="nav-item role-teacher role-admin role-methodist role-deputy" id="nav-groups" onclick="switchTab('groups')"><i class="fas fa-users"></i><span>Группы</span></div>
+    <div class="nav-item role-teacher role-methodist role-deputy" id="nav-curriculum" onclick="switchTab('curriculum')"><i class="fas fa-list-ol"></i><span>Учебная программа</span></div>
+    <div class="nav-item role-teacher role-methodist role-deputy" id="nav-academic-plan" onclick="switchTab('academic-plan')"><i class="fas fa-folder-open"></i><span>Учебный план</span></div>
+    <div class="nav-item role-admin" id="nav-staff" onclick="switchTab('staff')"><i class="fas fa-user-tie"></i><span>Пользователи</span></div>
+    <div class="nav-item role-admin" id="nav-subjects" onclick="switchTab('subjects')"><i class="fas fa-bookmark"></i><span>Дисциплины</span></div>
+    <div class="nav-item role-all" id="nav-profile" onclick="switchTab('profile')"><i class="fas fa-user-circle"></i><span>Профиль</span></div>
+</nav>
+            <div class="session-info">
+                <span>👤 <span id="user-display">Гость</span></span>
+                <span> Роль: <span id="role-display">-</span></span>
+                <button class="btn-outline-red" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Выход</button>
+            </div>
+        </aside>
+        <main class="content">
+            <header class="top-bar">
+                <!-- В .top-bar, после <h2> -->
+<div class="search-bar">
+
+    <i class="fas fa-search"></i>
+    <input type="text" id="global-search" placeholder="Поиск: группа, предмет, студент..." 
+           oninput="quickSearch(this.value)">
+    <kbd>Ctrl+K</kbd>
+</div>
+                <h2 id="welcome-role-text">Добро пожаловать!</h2>
+                <div><span id="current-date">-</span>, <span id="current-weekday">--</span></div>
+            </header>
+            <div id="certificates" class="tab-content hidden">
+    <h3> Мои справки</h3>
+    <div class="admin-filters">
+        <input type="text" id="cert-desc" placeholder="Описание справки">
+        <input type="file" id="cert-file">
+        <button class="btn-outline-red" onclick="uploadCertificate()"><i class="fas fa-upload"></i> Загрузить</button>
+    </div>
+    <table class="data-table">
+    <thead>
+        <tr>
+            <th>Дата</th>
+            <th>Студент / Группа</th>
+            <th>Файл</th>
+            <th>Описание</th>
+            <th>Действие</th>
+        </tr>
+    </thead>
+    <tbody id="cert-body"></tbody>
+</table>
+</div>
+<div id="curriculum" class="tab-content hidden">
+    <h3> Учебная программа (КТП)</h3>
+    <div class="admin-filters">
+        <select id="curr-group"><option>Все группы</option></select>
+        <select id="curr-subject"><option>Все предметы</option></select>
+    </div>
+    <table class="data-table" id="curr-table">
+        <thead><tr><th>Нед.</th><th>Предмет/Группа</th><th>Тема</th><th>Часы</th><th>Итог</th><th>Действие</th></tr></thead>
+        <tbody id="curr-body"></tbody>
+    </table>
+</div>
+<div id="academic-plan" class="tab-content hidden">
+    <h3> Учебный план</h3>
+    <button id="btn-upload-plan" class="btn-primary" onclick="uploadAcademicPlan()"> Загрузить</button>
+    <div class="admin-filters methodist-only" style="display:none">
+        <input type="text" id="plan-title" placeholder="Название документа">
+        <input type="file" id="plan-file">
+        <button class="btn-outline-red" onclick="uploadAcademicPlan()">Загрузить</button>
+    </div>
+    <table class="data-table"><thead><tr><th>Дата</th><th>Название</th><th>Действие</th></tr></thead><tbody id="plan-body"></tbody></table>
+</div>
+
+<div id="staff" class="tab-content hidden"><h3> Все пользователи системы</h3>
+    <!-- 🔹 ФИЛЬТРЫ ПО РОЛЯМ -->
+<div class="admin-filters" style="margin-bottom: 20px; padding: 10px; background: var(--color-bg-elevated); border-radius: 12px; border: 1px solid var(--color-border);">
+    <button class="btn-small btn-primary role-filter-btn" data-role="all" onclick="filterUsers('all')"> Все</button>
+    <button class="btn-small btn-outline role-filter-btn" data-role="student" onclick="filterUsers('student')"> Студенты</button>
+    <button class="btn-small btn-outline role-filter-btn" data-role="teacher" onclick="filterUsers('teacher')"> Преподаватели</button>
+    <button class="btn-small btn-outline role-filter-btn" data-role="methodist" onclick="filterUsers('methodist')"> Методисты</button>
+    <button class="btn-small btn-outline role-filter-btn" data-role="admin" onclick="filterUsers('admin')"> Системные администраторы</button>
+    <button class="btn-small btn-outline role-filter-btn" data-role="director" onclick="filterUsers('director')"> Руководство</button>
+</div>
+<div style="margin-bottom: 20px; display: flex; justify-content: flex-end;">
+    <button class="btn-primary" onclick="openAddUserModal()"> Добавить пользователя</button>
+</div>
+    <table class="data-table"><thead><tr><th>ФИО</th><th>Роль</th><th>Действия</th></tr></thead><tbody id="staff-body"></tbody></table></div>
+<div id="subjects" class="tab-content hidden"><h3> Дисциплины</h3><div class="admin-filters"><input type="text" id="subj-name"><button class="btn-outline-red" onclick="addSubject()">Добавить</button></div><table class="data-table"><thead><tr><th>Название</th><th>Действия</th></tr></thead><tbody id="subj-body"></tbody></table></div>
+
+           <div id="dashboard" class="tab-content">
+    <div class="welcome-card">
+        <h3 id="dashboard-greeting">Добро пожаловать!</h3>
+        <p id="dashboard-subtitle">Электронный журнал МКСиПТ</p>
+    </div>
+
+    <!-- Динамическая статистика -->
+    <div class="stats-grid" id="dashboard-stats"></div>
+
+    <!-- Основная сетка виджетов -->
+    <div style="display:grid; grid-template-columns: 2fr 1fr; gap:20px; margin-top:25px;">
+        <!-- Левая колонка: Расписание -->
+        <div class="dashboard-widget" style="background:#fff; border:1px solid var(--border); border-radius:12px; padding:15px;">
+            <h4 style="margin:0 0 15px; color:var(--text-primary)"> Расписание на сегодня</h4>
+            <div id="schedule-today-body" style="min-height:100px;"></div>
+        </div>
+
+        <!-- Правая колонка: Действия + Уведомления -->
+        <div style="display:flex; flex-direction:column; gap:20px;">
+            <div class="dashboard-widget" style="background:#fff; border:1px solid var(--border); border-radius:12px; padding:15px;">
+                <h4 style="margin:0 0 10px; color:var(--text-primary)"> Быстрые действия</h4>
+                <div id="quick-actions-list"></div>
+            </div>
+            <div class="dashboard-widget" style="background:#fff; border:1px solid var(--border); border-radius:12px; padding:15px;">
+                <h4 style="margin:0 0 10px; color:var(--text-primary)"> Уведомления</h4>
+                <div id="dashboard-alerts"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+            <div id="schedule" class="tab-content hidden">
+                <div id="schedule-filters" class="admin-filters" style="margin-bottom:15px;"></div>
+                <table class="data-table">
+                    <thead><tr><th>День</th><th>Пара</th><th>Время</th><th>Дисциплина</th><th>Группа</th><th>Ауд.</th><th>Преподаватель</th></tr></thead>
+                    <tbody id="schedule-body"></tbody>
+                </table>
+            </div>
+
+            <div id="session" class="tab-content hidden"><h3> Результаты сессии</h3><div id="session-container"></div></div>
+            <div id="rating" class="tab-content hidden"><h3> Личный рейтинг</h3><p>Доступно для студентов 1-2 курсов</p><table class="data-table"><thead><tr><th>Место</th><th>ФИО</th><th>База</th><th>Бонусы</th><th>Штрафы</th><th>Итого</th></tr></thead><tbody id="rating-table-body"></tbody></table></div>
+            <div id="attendance" class="tab-content hidden"><h3> Электронная явка</h3><div class="admin-filters"><select id="att-period"><option value="week">Неделя</option><option value="month">Месяц</option><option value="semester">Семестр</option><option value="year">Год</option></select><select id="att-subject-filter"><option value="all">Все предметы</option></select></div><table class="data-table"><thead><tr><th>Дата</th><th>Дисциплина</th><th>Пара</th><th>Статус</th></tr></thead><tbody id="attendance-body"></tbody></table></div>
+            <div id="grades" class="tab-content hidden"><h3> Текущие оценки</h3><div class="admin-filters"><select id="grade-period"><option value="week">Неделя</option><option value="month">Месяц</option><option value="semester">Семестр</option></select><select id="grade-subject-filter"><option value="all">Все предметы</option></select></div><table class="data-table"><thead><tr><th>Дата</th><th>Дисциплина</th><th>Тип работы</th><th>Оценка</th></tr></thead><tbody id="grades-body"></tbody></table></div>
+           <div id="journal" class="tab-content hidden">
+    <h3> Электронный журнал</h3>
+  
+<!-- 🔹 НОВЫЙ БЛОК КНОПОК (единый стиль) -->
+    <div class="admin-filters">
+        <select id="journal-group"><option disabled selected>Группа</option></select>
+        <select id="journal-subject"><option disabled selected>Предмет</option></select>
+        <input type="date" id="journal-date">
+    
+    <!-- Кнопки в едином стиле "красная обводка" -->
+        <button class="btn-outline-red" onclick="loadJournal()">
+            <i class="fas fa-search"></i> Загрузить
+        </button>
+        <button class="btn-outline-red" onclick="loadJournalData()">
+            <i class="fas fa-sync-alt"></i> Обновить
+        </button>
+        <button class="btn-outline-red" onclick="saveAllJournalEntries()">
+            <i class="fas fa-save"></i> Сохранить всё
+        </button>
+    
+    <!-- Кнопка Экспорт - тоже в едином стиле (опционально) -->
+        <button class="btn-outline-red" onclick="exportToExcel('journal-table', 'Журнал')">
+            <i class="fas fa-file-excel"></i> Экспорт
+        </button>
+    </div>
+   <div class="admin-filters" style="background:#f8f9fa; padding:10px; border-radius:8px; margin-top:10px;">
+    <select id="journal-topic-select" style="flex:2; padding:8px; border-radius:4px; border:1px solid #ccc;" 
+        onchange="if(this.value) document.getElementById('journal-topic').value=this.value">
+    <option value="">-- Выберите тему из КТП --</option>
+</select>
+    <input type="text" id="journal-topic" placeholder="Или введите свою тему" style="flex:3; padding:8px; border-radius:4px; border:1px solid #ccc;">
+    <select id="journal-lesson" style="width:100px; padding:8px; border-radius:4px; border:1px solid #ccc;">
+        <option value="1">1 пара</option><option value="2">2 пара</option>
+        <option value="3">3 пара</option><option value="4">4 пара</option><option value="5">5 пара</option>
+    </select>
+</div>
+    <table class="data-table" id="journal-table" style="margin-top:15px;">
+        <thead>
+    <tr>
+        <th>Студент</th>
+        <th>Явка</th>
+        <th>Оценка</th>
+        <th>Статус</th>
+    </tr>
+</thead>
+        <tbody id="journal-body"></tbody>
+    </table>
+</div>
+            <div id="group-rating" class="tab-content hidden"><h3> Рейтинг группы</h3><div class="admin-filters"><select id="gr-group-select"><option disabled selected>Выберите группу</option></select><select id="gr-period"><option value="month">Месяц</option><option value="semester">Семестр</option><option value="year">Год</option></select><select id="gr-month"><option value="1">Январь</option><option value="2">Февраль</option><option value="3">Март</option><option value="4">Апрель</option><option value="5">Май</option><option value="6">Июнь</option><option value="9">Сентябрь</option><option value="10">Октябрь</option><option value="11">Ноябрь</option><option value="12">Декабрь</option></select></div><table class="data-table"><thead><tr><th>№</th><th>Студент</th><th>База</th><th>Бонусы</th><th>Штрафы</th><th>Итого</th></tr></thead><tbody id="group-rating-body"></tbody></table><div class="rating-container"><div></div><div class="rating-actions"><h4> Добавить событие</h4><div class="action-form"><select id="gr-student-select"><option disabled selected>Выберите студента</option></select><select id="gr-event-type"><option value="20"> Лидер группы (+20)</option><option value="15"> Актив (+15)</option><option value="10"> Отличная учеба (+10)</option><option value="5"> Посещаемость (+5)</option><option value="-10"> Двойка (-10)</option><option value="-5"> Опоздание (-5)</option><option value="-15"> Пропуск (-15)</option></select><button class="btn-outline-red" onclick="addGroupRatingEvent()">Применить</button></div></div></div></div>
+            <div class="tab-content hidden" id="groups">
+            <h3> Группы</h3>
+            <!-- Кнопка создания (видна только админу/сисадмину) -->
+            <button id="btn-create-group" class="btn-primary" onclick="showCreateGroupModal()"> Создать группу</button>
+            <div class="groups-grid" id="groups-grid"></div>
+        </div>
+
+        <!-- 🔹 Модальное окно создания группы -->
+        <div class="modal" id="create-group-modal">
+            <div class="auth-container">
+                <div class="auth-box">
+                    <div class="auth-switcher">
+                        <button class="switch-btn active"> Новая группа</button>
+                    </div>
+                    <form id="create-group-form" class="auth-form-content" onsubmit="return createGroup(event)">
+                        <div class="input-group">
+                            <label>Название группы *</label>
+                            <input type="text" id="new-group-name" placeholder="Напр. 151ИСиП" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Специальность</label>
+                            <input type="text" id="new-group-specialty" placeholder="Напр. Информ. системы">
+                        </div>
+                        <div class="input-group">
+                            <label>Курс</label>
+                            <select id="new-group-course">
+                                <option value="1">1 курс</option>
+                                <option value="2">2 курс</option>
+                                <option value="3">3 курс</option>
+                                <option value="4">4 курс</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-submit btn-register"> Создать</button>
+                        <button type="button" class="btn-outline" onclick="closeCreateGroupModal()" style="margin-top: 10px; width: 100%;">Отмена</button>
+                    </form>
+                </div>
+            </div>
+        </div></div>
+            <div id="profile" class="tab-content hidden">
+                <div class="profile-card"><h3> Профиль</h3><div class="profile-info"><p><b>ФИО:</b> <span id="profile-fio">-</span></p><p><b>Роль:</b> <span id="profile-role">-</span></p><div id="profile-student-fields" class="hidden"><p><b>Группа:</b> <span id="profile-group">-</span></p><p><b>Курс:</b> <span id="profile-course">-</span></p></div><p id="profile-teaching-field" class="hidden"><b> Преподаваемые группы:</b> <span id="profile-teaching-list"></span></p><div id="profile-class-group-field" class="hidden"><p><b> Классное руководство:</b></p><div id="class-groups-list" class="class-groups-list"></div><button class="btn-outline-red" onclick="addClassGroup()"><i class="fas fa-plus"></i> Назначить группу</button></div></div><div class="profile-actions"><h4> Настройки</h4><div class="setting-item" id="session-timeout-setting" style="display:none;"><label>Тайм-аут сессии (мин)</label><select id="session-timeout" onchange="updateSessionTimeout()"><option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="25">25</option><option value="30" selected>30</option></select></div><div class="setting-item"><label>Тема приложения</label>
+                    <select id="app-theme" onchange="changeTheme()"><option value="default"> По умолчанию</option><option value="light"> Светлая</option><option value="dark"> Тёмная</option></select>
+                </div>
+                <button class="btn-outline-red" onclick="changePassword()"> Сменить пароль</button></div></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 🔹 ОКНО ПРОСМОТРА ГРУППЫ -->
+    <div id="group-list-modal" class="modal">
+      <div class="auth-container">
+        <div class="edit-modal-box">
+          <div class="edit-modal-header">
+            <h3 id="modal-group-title">Группа</h3>
+            <button class="modal-close-btn" onclick="closeGroupModal()">✕</button>
+          </div>
+          <div class="edit-modal-body">
+            <p>Куратор: <span id="modal-curator">-</span></p>
+            
+            <!-- 🔹 Контейнер с прокруткой -->
+            <div class="modal-table-scroll">
+              <table class="data-table" style="margin:0; border-radius:0;">
+                <thead><tr><th>№</th><th>ФИО Студента</th></tr></thead>
+                <tbody id="modal-group-body"></tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Модальное окно редактирования группы -->
+<div id="edit-group-modal" class="modal" onclick="closeEditGroupModal()">
+    <div class="edit-modal-box" onclick="event.stopPropagation()">
+        <div class="edit-modal-header">
+            <h3> Редактирование группы</h3>
+            <button type="button" class="modal-close-btn" onclick="closeEditGroupModal()">✕</button>
+        </div>
+        <div class="edit-modal-body">
+            <input type="hidden" id="edit-group-old-name">
+            <div class="form-row"><label>Название группы *</label><input type="text" id="edit-group-name" required></div>
+            <div class="form-row"><label>Специальность</label><input type="text" id="edit-group-specialty"></div>
+            <div class="form-row"><label>Курс</label>
+                <select id="edit-group-course"><option value="1">1 курс</option><option value="2">2 курс</option><option value="3">3 курс</option><option value="4">4 курс</option></select>
+            </div>
+            <hr style="margin:20px 0;border:0;border-top:1px solid var(--border)">
+            <h4 style="margin:0 0 10px;"> Список студентов</h4>
+            <div id="edit-group-students-list" class="students-list"></div>
+        </div>
+        <div class="edit-modal-footer">
+            <button type="button" class="btn-outline-red" onclick="closeEditGroupModal()">Отмена</button>
+            <button type="button" class="btn-outline-red" onclick="saveGroupChanges()"> Сохранить</button>
+        </div>
+    </div>
+</div>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+      <script src="script.js?v=2"></script>
+
+      <!-- 🔹 МОДАЛЬНОЕ ОКНО СМЕНЫ ПАРОЛЯ (АДМИН) -->
+<div id="password-modal" class="modal">
+  <div class="edit-modal-box">
+    <div class="edit-modal-header">
+      <h3> Смена пароля пользователя</h3>
+      <button class="modal-close-btn" onclick="closePasswordModal()">✕</button>
+    </div>
+    <div class="edit-modal-body">
+      <p id="pwd-user-fio" style="margin-bottom:15px;font-weight:600;color:var(--color-text);">Пользователь: ...</p>
+      <div class="form-row">
+        <input type="password" id="new-password" placeholder="Новый пароль (мин. 4 символа)">
+      </div>
+      <div class="form-row">
+        <input type="password" id="confirm-password" placeholder="Подтвердите пароль">
+      </div>
+    </div><li class="nav-item" id="nav-staff" onclick="switchTab('staff')"> Пользователи</li>
+    <div class="edit-modal-footer">
+      <button class="btn-outline" onclick="closePasswordModal()">Отмена</button>
+      <button class="btn-primary" onclick="submitPasswordChange()"> Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- 🔹 МОДАЛЬНОЕ ОКНО ДОБАВЛЕНИЯ ПОЛЬЗОВАТЕЛЯ -->
+<div id="add-user-modal" class="modal">
+  <div class="edit-modal-box">
+    <div class="edit-modal-header">
+      <h3> Новый пользователь</h3>
+      <button class="modal-close-btn" onclick="closeAddUserModal()">✕</button>
+    </div>
+    <div class="edit-modal-body">
+      <div class="form-row">
+        <label>ФИО *</label>
+        <input type="text" id="new-user-fio" placeholder="Иванов Иван Иванович">
+      </div>
+      <div class="form-row">
+        <label>Роль *</label>
+        <select id="new-user-role" onchange="toggleNewUserGroup()">
+          <option value="student"> Обучающийся</option>
+          <option value="teacher"> Преподаватель</option>
+          <option value="methodist"> Методист</option>
+          <option value="deputy"> Зам. директора</option>
+          <option value="director"> Директор</option>
+          <option value="admin"> Администратор</option>
+          <option value="sysadmin"> Системный администратор</option>
+        </select>
+      </div>
+      <div class="form-row" id="new-user-group-row">
+        <label>Группа *</label>
+        <select id="new-user-group">
+          <option value="">-- Загрузка групп... --</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Пароль *</label>
+        <input type="password" id="new-user-pass" placeholder="Минимум 4 символа">
+      </div>
+      <div class="form-row">
+        <label>Подтвердите пароль *</label>
+        <input type="password" id="new-user-pass-confirm" placeholder="Повторите пароль">
+      </div>
+    </div>
+    <div class="edit-modal-footer">
+      <button class="btn-outline" onclick="closeAddUserModal()">Отмена</button>
+      <button class="btn-primary" onclick="submitNewUser()">ы Создать</button>
+    </div>
+  </div>
+</div>
+<!-- 🔹 МОДАЛЬНОЕ ОКНО: НАЗНАЧЕНИЕ КУРАТОРА -->
+<div id="assign-curator-modal" class="modal">
+    <div class="edit-modal-box" style="max-width: 480px;">
+        <div class="edit-modal-header">
+            <h3>👤 Назначение куратора</h3>
+            <button class="modal-close-btn" onclick="closeCuratorModal()">✕</button>
+        </div>
+        <div class="edit-modal-body">
+            <p style="margin-bottom:12px; color:var(--color-text-secondary);">Группа: <b id="curator-group-name" style="color:var(--color-text);">...</b></p>
+            <div class="form-row">
+                <label>Выберите преподавателя</label>
+                <select id="curator-teacher-select" style="width:100%; padding:12px; border-radius:8px; border:1px solid var(--color-border); background:var(--color-bg); color:var(--color-text);">
+                    <option value="">-- Не назначен (снять куратора) --</option>
+                </select>
+            </div>
+        </div>
+        <div class="edit-modal-footer">
+            <button class="btn-outline" onclick="closeCuratorModal()">Отмена</button>
+            <button class="btn-primary" onclick="saveCuratorAssignment()">💾 Назначить</button>
+        </div>
+    </div>
+</div>
+<!-- 🔹 МОДАЛЬНОЕ ОКНО: РЕДАКТИРОВАНИЕ ГРУППЫ -->
+<div id="edit-group-modal" class="modal">
+    <div class="edit-modal-box">
+        <div class="edit-modal-header">
+            <h3>✏️ Редактирование группы</h3>
+            <button class="modal-close-btn" onclick="closeEditGroupModal()">✕</button>
+        </div>
+        <div class="edit-modal-body">
+            <input type="hidden" id="edit-group-old-name">
+            <div class="form-row">
+                <label>Название группы *</label>
+                <input type="text" id="edit-group-name" placeholder="Напр. 151ИСиП">
+            </div>
+            <div class="form-row">
+                <label>Специальность</label>
+                <input type="text" id="edit-group-specialty" placeholder="Информ. системы">
+            </div>
+            <div class="form-row">
+                <label>Курс</label>
+                <select id="edit-group-course">
+                    <option value="1">1 курс</option><option value="2">2 курс</option>
+                    <option value="3">3 курс</option><option value="4">4 курс</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <label>Студенты в группе</label>
+                <div id="edit-group-students-list" class="students-list">
+                    <p style="text-align:center;color:var(--color-text-muted);">Загрузка...</p>
+                </div>
+            </div>
+        </div>
+        <div class="edit-modal-footer">
+            <button class="btn-outline" onclick="closeEditGroupModal()">Отмена</button>
+            <button class="btn-primary" onclick="saveGroupChanges()">💾 Сохранить</button>
+        </div>
+    </div>
+</div>
+
+<!-- 🔹 МОДАЛЬНОЕ ОКНО: НАЗНАЧЕНИЕ КУРАТОРА -->
+<div id="curator-modal" class="modal">
+    <div class="edit-modal-box">
+        <div class="edit-modal-header">
+            <h3>👤 Назначение куратора</h3>
+            <button class="modal-close-btn" onclick="closeCuratorModal()">✕</button>
+        </div>
+        <div class="edit-modal-body">
+            <p style="margin-bottom:15px; color:var(--color-text-secondary);">
+                Группа: <b id="curator-modal-group-name" style="color:var(--color-text);">-</b>
+            </p>
+            <div class="form-row">
+                <label>Выберите преподавателя:</label>
+                <select id="curator-select"><option value="">Загрузка...</option></select>
+            </div>
+            <p id="curator-current-info" style="margin-top:10px; font-size:0.9rem; color:var(--color-text-muted);"></p>
+        </div>
+        <div class="edit-modal-footer">
+            <button class="btn-outline" onclick="closeCuratorModal()">Отмена</button>
+            <button class="btn-primary" onclick="saveCurator()">💾 Назначить</button>
+        </div>
+    </div>
+</div>
+
+<!-- 🔹 МОДАЛЬНОЕ ОКНО: УДАЛЕНИЕ ГРУППЫ -->
+<div id="delete-group-modal" class="modal">
+    <div class="edit-modal-box">
+        <div class="edit-modal-header" style="background: var(--color-red-50); border-bottom-color: var(--color-border);">
+            <h3 style="color: var(--color-red-600);">🗑️ Удаление группы</h3>
+            <button class="modal-close-btn" onclick="closeDeleteGroupModal()">✕</button>
+        </div>
+        <div class="edit-modal-body" style="text-align:center;">
+            <p style="font-size:1.1rem; margin-bottom:10px;">Вы уверены, что хотите удалить группу <b id="delete-group-name" style="color:var(--color-accent);">...</b>?</p>
+            <p style="color:var(--color-text-muted); font-size:0.9rem; line-height:1.6;">
+                • Все студенты будут откреплены от группы<br>
+                • Записи в журнале и КТП сохранятся<br>
+                • Действие нельзя отменить
+            </p>
+        </div>
+        <div class="edit-modal-footer">
+            <button class="btn-outline" onclick="closeDeleteGroupModal()">Отмена</button>
+            <button class="btn-danger" onclick="confirmDeleteGroup()">🗑️ Удалить группу</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

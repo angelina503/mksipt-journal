@@ -1,0 +1,12 @@
+{
+  "name": "mksipt-journal",
+  "version": "1.0.0",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "nodemon server/server.js"
+  },
+  "engines": {
+    "node": "18.x"
+  }
+}
