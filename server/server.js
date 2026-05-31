@@ -13,6 +13,11 @@ const app = express();
 app.use(cors({ origin: '*', credentials: true }));
 app.use(express.json({ limit: '10mb' })); // Для загрузки справок/документов в base64
 
+const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+  ? 'http://localhost:3000/api'
+  : '/api';
+
+const getToken = () => localStorage.getItem('mksipt_token');
 // ==================== БД ====================
 const pool = new Pool({
   host: process.env.DB_HOST || 'localhost',
@@ -665,15 +670,7 @@ app.get('/api/student/attendance', auth, async (req, res) => {
         res.json(rows);
     } catch (e) { res.status(500).json({ error: e.message }); }
 });
-const path = require('path');
 
-// Раздаём статические файлы (HTML, CSS, JS)
-app.use(express.static(path.join(__dirname, '../public')));
-
-// Все остальные запросы → index.html (SPA-режим)
-app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, '../public', 'index.html'));
-});
 const path = require('path');
 
 // ✅ Раздаём фронтенд (index.html, css, js)
@@ -684,6 +681,7 @@ app.get('*', (req, res, next) => {
   if (req.path.startsWith('/api')) return next();
   res.sendFile(path.join(__dirname, '../public', 'index.html'));
 });
+
 // POST: Сохранение запис
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`✅ Backend запущен на http://localhost:${PORT}`);
